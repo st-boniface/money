@@ -2,6 +2,8 @@
 
 A local-first single-currency personal ledger.
 
+![Money in the browser](docs/preview.jpg)
+
 ## MVP contract
 
 - Record income and expenses as integer cents, never floating-point money.
@@ -11,14 +13,14 @@ A local-first single-currency personal ledger.
 - Use EUR as the fixed ledger currency in this slice.
 - No bank connection, budgeting engine, investment tracking, or exchange-rate conversion.
 
-## Example-app boundary
+## Stored data
 
-This repository owns the concrete ledger behavior and its tests. Store-release scaffolding and fleet release machinery remain owned by `expo-template`.
+The AsyncStorage key predates this repository and stays, so that a stored ledger is not lost.
 
-The legacy AsyncStorage key is intentionally preserved so repository migration does not strand an existing ledger.
-
-## Local checks
+## Development
 
 ```sh
-bun run verify
+bun install
+bun run start   # Expo development server
+bun run verify  # tests, type check and web build
 ```
